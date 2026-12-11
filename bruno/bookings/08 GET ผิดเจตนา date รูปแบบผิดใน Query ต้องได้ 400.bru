@@ -1,0 +1,15 @@
+meta {
+  name: GET ผิดเจตนา: date รูปแบบผิดใน Query ต้องได้ 400
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/bookings?date=02-03-2026
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

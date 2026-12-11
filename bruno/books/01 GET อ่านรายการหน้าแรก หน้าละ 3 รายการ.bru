@@ -1,0 +1,15 @@
+meta {
+  name: GET อ่านรายการหน้าแรก หน้าละ 3 รายการ
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/books?page=1&limit=3
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

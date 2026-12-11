@@ -1,0 +1,21 @@
+meta {
+  name: PATCH แก้ราคาหนังสือเล่มที่ 3 ต้องได้รหัส 200
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{host}}/books/3
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "price": 350
+  }
+}
+
+assert {
+  res.status: eq 200
+}

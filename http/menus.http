@@ -1,0 +1,57 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการหน้าแรก [คาดหวัง 200]
+GET {{host}}/menus?page=1&limit=5
+
+### กรอง shop และ maxPrice พร้อมกัน [คาดหวัง 200]
+GET {{host}}/menus?shop=ครัวป้าแดง&maxPrice=55
+
+### ค้นหาจากชื่ออาหารและชื่อร้าน [คาดหวัง 200]
+GET {{host}}/menus/search?q=ข้าว
+
+### อ่านเมนูรหัส 1 [คาดหวัง 200]
+GET {{host}}/menus/1
+
+### สร้างเมนูใหม่ ต้องได้ 201 (id = 11) [คาดหวัง 201]
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ส้มตำไทย",
+  "shop": "ครัวป้าแดง",
+  "category": "rice",
+  "price": 40,
+  "spicyLevel": 4
+}
+
+### แก้ราคา ต้องได้ 200 [คาดหวัง 200]
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{
+  "price": 55
+}
+
+### ลบเมนูรหัส 11 ต้องได้ 204 (ต้องสร้างรหัส 11 ก่อน) [คาดหวัง 204]
+DELETE {{host}}/menus/11
+
+### ผิดเจตนา: maxPrice ไม่ใช่จำนวนเต็ม ต้องได้ 400 [คาดหวัง 400]
+GET {{host}}/menus?maxPrice=abc
+
+### ผิดเจตนา: maxPrice ติดลบ ต้องได้ 400 [คาดหวัง 400]
+GET {{host}}/menus?maxPrice=-5
+
+### ผิดเจตนา: POST spicyLevel=9 และ category ผิด ต้องได้ 400 [คาดหวัง 400]
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "x",
+  "shop": "y",
+  "category": "pizza",
+  "price": 100,
+  "spicyLevel": 9
+}
+
+### กรณีไม่พบรายการ ต้องได้ 404 [คาดหวัง 404]
+GET {{host}}/menus/99

@@ -1,0 +1,83 @@
+@host = http://localhost:3000/v1
+
+### เช็กว่าเซิร์ฟเวอร์ทำงาน (ไม่อยู่ภายใต้ /v1) ต้องได้ 200
+GET http://localhost:3000/
+
+### อ่านรายการหน้าแรก หน้าละ 3 รายการ [คาดหวัง 200]
+GET {{host}}/books?page=1&limit=3
+
+### กรองตามหมวด programming [คาดหวัง 200]
+GET {{host}}/books?category=programming
+
+### ค้นหาจากคำสำคัญ [คาดหวัง 200]
+GET {{host}}/books/search?q=ฐานข้อมูล
+
+### อ่านหนังสือเล่มที่ 3 [คาดหวัง 200]
+GET {{host}}/books/3
+
+### สร้างรายการใหม่ ต้องได้รหัส 201 (id = 11) [คาดหวัง 201]
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "วิศวกรรมซอฟต์แวร์",
+  "author": "สิรินทร์ ใจงาม",
+  "category": "programming",
+  "price": 440,
+  "year": 2567
+}
+
+### แก้ราคาหนังสือเล่มที่ 3 ต้องได้รหัส 200 [คาดหวัง 200]
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{
+  "price": 350
+}
+
+### ลบหนังสือเล่มที่ 11 ต้องได้รหัส 204 และไม่มีส่วนเนื้อหา (ต้องสร้างเล่มที่ 11 ก่อน) [คาดหวัง 204]
+DELETE {{host}}/books/11
+
+### ผิดเจตนา: page=0 ต้องได้ 400 [คาดหวัง 400]
+GET {{host}}/books?page=0
+
+### ผิดเจตนา: limit=100 เกินเพดาน 50 ต้องได้ 400 [คาดหวัง 400]
+GET {{host}}/books?limit=100
+
+### ผิดเจตนา: รหัสไม่ใช่ตัวเลข ต้องได้ 400 [คาดหวัง 400]
+GET {{host}}/books/abc
+
+### ผิดเจตนา: ค้นหาโดยไม่ส่ง q ต้องได้ 400 [คาดหวัง 400]
+GET {{host}}/books/search
+
+### ผิดเจตนา: POST ส่งข้อมูลไม่ครบและราคาเป็นข้อความ ต้องได้ 400 [คาดหวัง 400]
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "ไม่ครบ",
+  "price": "แพง"
+}
+
+### ผิดเจตนา: POST ส่ง id เข้ามาเอง ต้องได้ 400 [คาดหวัง 400]
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "x",
+  "author": "y",
+  "category": "ai",
+  "price": 100,
+  "year": 2567
+}
+
+### กรณีไม่พบรายการ ต้องได้รหัส 404 [คาดหวัง 404]
+GET {{host}}/books/99
+
+### ไม่ใส่ /v1 ต้องได้ 404 [คาดหวัง 404]
+GET http://localhost:3000/books/3
+
+### ตัวอย่างหัวข้อ 2.3 ค่าจากเส้นทางเป็นข้อความเสมอ [คาดหวัง 200]
+GET http://localhost:3000/demo/types/42?page=2
+Accept-Language: th-TH

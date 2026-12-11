@@ -1,0 +1,25 @@
+meta {
+  name: POST สร้างเมนูใหม่ ต้องได้ 201
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "ส้มตำไทย",
+    "shop": "ครัวป้าแดง",
+    "category": "rice",
+    "price": 40,
+    "spicyLevel": 4
+  }
+}
+
+assert {
+  res.status: eq 201
+}

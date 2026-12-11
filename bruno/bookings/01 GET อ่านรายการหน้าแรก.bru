@@ -1,0 +1,15 @@
+meta {
+  name: GET อ่านรายการหน้าแรก
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/bookings?page=1&limit=5
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

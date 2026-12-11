@@ -1,0 +1,65 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการหน้าแรก [คาดหวัง 200]
+GET {{host}}/equipments?page=1&limit=5
+
+### กรอง type และ status พร้อมกัน [คาดหวัง 200]
+GET {{host}}/equipments?type=laptop&status=available
+
+### ค้นหาจากชื่อ (ไม่แยกตัวพิมพ์เล็กใหญ่) [คาดหวัง 200]
+GET {{host}}/equipments/search?q=canon
+
+### อ่านอุปกรณ์รหัส 1 [คาดหวัง 200]
+GET {{host}}/equipments/1
+
+### สร้างอุปกรณ์ใหม่ ต้องได้ 201 (id = 11) [คาดหวัง 201]
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "กล้อง GoPro Hero 12",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 400,
+  "year": 2568
+}
+
+### แก้สถานะเป็น borrowed ต้องได้ 200 [คาดหวัง 200]
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{
+  "status": "borrowed"
+}
+
+### ลบอุปกรณ์รหัส 11 ต้องได้ 204 (ต้องสร้างรหัส 11 ก่อน) [คาดหวัง 204]
+DELETE {{host}}/equipments/11
+
+### ผิดเจตนา: type นอกรายการ ต้องได้ 400 [คาดหวัง 400]
+GET {{host}}/equipments?type=tablet
+
+### ผิดเจตนา: status นอกรายการ ต้องได้ 400 [คาดหวัง 400]
+GET {{host}}/equipments?status=lost
+
+### ผิดเจตนา: POST ราคาเกิน 5000 และปีเกิน 2569 ต้องได้ 400 [คาดหวัง 400]
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "x",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 9999,
+  "year": 2600
+}
+
+### ผิดเจตนา: PATCH type นอกรายการ ต้องได้ 400 [คาดหวัง 400]
+PATCH {{host}}/equipments/1
+Content-Type: application/json
+
+{
+  "type": "tablet"
+}
+
+### กรณีไม่พบรายการ ต้องได้ 404 [คาดหวัง 404]
+GET {{host}}/equipments/99

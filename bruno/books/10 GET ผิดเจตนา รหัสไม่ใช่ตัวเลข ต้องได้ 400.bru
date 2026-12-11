@@ -1,0 +1,15 @@
+meta {
+  name: GET ผิดเจตนา: รหัสไม่ใช่ตัวเลข ต้องได้ 400
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{host}}/books/abc
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

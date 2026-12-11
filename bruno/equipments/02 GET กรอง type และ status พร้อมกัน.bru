@@ -1,0 +1,15 @@
+meta {
+  name: GET กรอง type และ status พร้อมกัน
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/equipments?type=laptop&status=available
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

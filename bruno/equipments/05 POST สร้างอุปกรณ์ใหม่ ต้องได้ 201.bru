@@ -1,0 +1,25 @@
+meta {
+  name: POST สร้างอุปกรณ์ใหม่ ต้องได้ 201
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "กล้อง GoPro Hero 12",
+    "type": "camera",
+    "status": "available",
+    "pricePerDay": 400,
+    "year": 2568
+  }
+}
+
+assert {
+  res.status: eq 201
+}

@@ -1,0 +1,21 @@
+meta {
+  name: PATCH แก้สถานะเป็น borrowed ต้องได้ 200
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{host}}/equipments/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "borrowed"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,78 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการหน้าแรก [คาดหวัง 200]
+GET {{host}}/bookings?page=1&limit=5
+
+### กรอง room และ date พร้อมกัน [คาดหวัง 200]
+GET {{host}}/bookings?room=R301&date=2026-03-02
+
+### ค้นหาจากชื่อผู้จอง [คาดหวัง 200]
+GET {{host}}/bookings/search?q=สมชาย
+
+### อ่านการจองรหัส 1 [คาดหวัง 200]
+GET {{host}}/bookings/1
+
+### สร้างการจองใหม่ ต้องได้ 201 (id = 11) [คาดหวัง 201]
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R402",
+  "bookedBy": "มานี มีสุข",
+  "date": "2026-03-10",
+  "startHour": 9,
+  "hours": 2
+}
+
+### แก้จำนวนชั่วโมง ต้องได้ 200 [คาดหวัง 200]
+PATCH {{host}}/bookings/11
+Content-Type: application/json
+
+{
+  "hours": 3
+}
+
+### ลบการจองรหัส 11 ต้องได้ 204 (ต้องสร้างรหัส 11 ก่อน) [คาดหวัง 204]
+DELETE {{host}}/bookings/11
+
+### ผิดเจตนา: date รูปแบบผิดใน Query ต้องได้ 400 [คาดหวัง 400]
+GET {{host}}/bookings?date=02-03-2026
+
+### ผิดเจตนา: POST date ผิดรูปแบบและ startHour=20 ต้องได้ 400 [คาดหวัง 400]
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "x",
+  "date": "2026/03/10",
+  "startHour": 20,
+  "hours": 2
+}
+
+### ผิดเจตนา: POST ห้องไม่มีในระบบ ต้องได้ 400 [คาดหวัง 400]
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R999",
+  "bookedBy": "x",
+  "date": "2026-03-10",
+  "startHour": 9,
+  "hours": 1
+}
+
+### ห้องไม่ว่าง (ซ้อนกับการจองรหัส 1) ต้องได้ 409 [คาดหวัง 409]
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "x",
+  "date": "2026-03-02",
+  "startHour": 10,
+  "hours": 1
+}
+
+### กรณีไม่พบรายการ ต้องได้ 404 [คาดหวัง 404]
+GET {{host}}/bookings/99

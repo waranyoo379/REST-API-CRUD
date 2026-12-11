@@ -1,0 +1,21 @@
+meta {
+  name: PATCH ผิดเจตนา: PATCH type นอกรายการ ต้องได้ 400
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{host}}/equipments/1
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "type": "tablet"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

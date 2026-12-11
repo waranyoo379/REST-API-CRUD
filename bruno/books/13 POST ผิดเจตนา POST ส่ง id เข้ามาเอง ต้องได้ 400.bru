@@ -1,0 +1,26 @@
+meta {
+  name: POST ผิดเจตนา: POST ส่ง id เข้ามาเอง ต้องได้ 400
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{host}}/books
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": 1,
+    "title": "x",
+    "author": "y",
+    "category": "ai",
+    "price": 100,
+    "year": 2567
+  }
+}
+
+assert {
+  res.status: eq 400
+}

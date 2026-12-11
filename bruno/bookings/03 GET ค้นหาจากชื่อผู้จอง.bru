@@ -1,0 +1,15 @@
+meta {
+  name: GET ค้นหาจากชื่อผู้จอง
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/bookings/search?q=สมชาย
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

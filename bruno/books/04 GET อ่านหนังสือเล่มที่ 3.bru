@@ -1,0 +1,15 @@
+meta {
+  name: GET อ่านหนังสือเล่มที่ 3
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}/books/3
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

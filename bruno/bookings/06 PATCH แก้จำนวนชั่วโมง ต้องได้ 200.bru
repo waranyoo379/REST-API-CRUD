@@ -1,0 +1,21 @@
+meta {
+  name: PATCH แก้จำนวนชั่วโมง ต้องได้ 200
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{host}}/bookings/11
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "hours": 3
+  }
+}
+
+assert {
+  res.status: eq 200
+}

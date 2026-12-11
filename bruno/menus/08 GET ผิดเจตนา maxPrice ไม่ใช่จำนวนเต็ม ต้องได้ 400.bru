@@ -1,0 +1,15 @@
+meta {
+  name: GET ผิดเจตนา: maxPrice ไม่ใช่จำนวนเต็ม ต้องได้ 400
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/menus?maxPrice=abc
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

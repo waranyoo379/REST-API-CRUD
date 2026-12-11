@@ -1,0 +1,15 @@
+meta {
+  name: GET ผิดเจตนา: page=0 ต้องได้ 400
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/books?page=0
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

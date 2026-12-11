@@ -1,0 +1,15 @@
+meta {
+  name: GET ค้นหาจากคำสำคัญ
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/books/search?q=ฐานข้อมูล
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

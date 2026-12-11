@@ -1,0 +1,15 @@
+meta {
+  name: GET ผิดเจตนา: limit=100 เกินเพดาน 50 ต้องได้ 400
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}/books?limit=100
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

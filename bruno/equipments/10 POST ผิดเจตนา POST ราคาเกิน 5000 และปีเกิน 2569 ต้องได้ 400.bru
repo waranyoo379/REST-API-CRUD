@@ -1,0 +1,25 @@
+meta {
+  name: POST ผิดเจตนา: POST ราคาเกิน 5000 และปีเกิน 2569 ต้องได้ 400
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{host}}/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "x",
+    "type": "camera",
+    "status": "available",
+    "pricePerDay": 9999,
+    "year": 2600
+  }
+}
+
+assert {
+  res.status: eq 400
+}

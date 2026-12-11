@@ -1,0 +1,15 @@
+meta {
+  name: GET without v1 returns 404
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{root}}/books/3
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

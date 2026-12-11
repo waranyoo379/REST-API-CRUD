@@ -1,0 +1,15 @@
+meta {
+  name: GET demo types
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{root}}/demo/types/42?page=2
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,25 @@
+meta {
+  name: POST ผิดเจตนา: POST date ผิดรูปแบบและ startHour=20 ต้องได้ 400
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R301",
+    "bookedBy": "x",
+    "date": "2026/03/10",
+    "startHour": 20,
+    "hours": 2
+  }
+}
+
+assert {
+  res.status: eq 400
+}

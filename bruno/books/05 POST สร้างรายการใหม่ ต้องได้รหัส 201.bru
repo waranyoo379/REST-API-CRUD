@@ -1,0 +1,25 @@
+meta {
+  name: POST สร้างรายการใหม่ ต้องได้รหัส 201
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/books
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "วิศวกรรมซอฟต์แวร์",
+    "author": "สิรินทร์ ใจงาม",
+    "category": "programming",
+    "price": 440,
+    "year": 2567
+  }
+}
+
+assert {
+  res.status: eq 201
+}

@@ -1,0 +1,25 @@
+meta {
+  name: POST ผิดเจตนา: POST spicyLevel=9 และ category ผิด ต้องได้ 400
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{host}}/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "x",
+    "shop": "y",
+    "category": "pizza",
+    "price": 100,
+    "spicyLevel": 9
+  }
+}
+
+assert {
+  res.status: eq 400
+}

@@ -1,0 +1,15 @@
+meta {
+  name: GET root health check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{root}}/
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,15 @@
+meta {
+  name: GET ผิดเจตนา: status นอกรายการ ต้องได้ 400
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}/equipments?status=lost
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+}

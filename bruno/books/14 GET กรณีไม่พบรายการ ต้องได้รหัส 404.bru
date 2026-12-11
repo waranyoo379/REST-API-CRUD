@@ -1,0 +1,15 @@
+meta {
+  name: GET กรณีไม่พบรายการ ต้องได้รหัส 404
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{host}}/books/99
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

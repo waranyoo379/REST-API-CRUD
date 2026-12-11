@@ -1,0 +1,15 @@
+meta {
+  name: DELETE ลบอุปกรณ์รหัส 11 ต้องได้ 204
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{host}}/equipments/11
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}

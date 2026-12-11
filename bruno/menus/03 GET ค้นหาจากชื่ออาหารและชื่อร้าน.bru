@@ -1,0 +1,15 @@
+meta {
+  name: GET ค้นหาจากชื่ออาหารและชื่อร้าน
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/menus/search?q=ข้าว
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

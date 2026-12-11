@@ -1,0 +1,25 @@
+meta {
+  name: POST ผิดเจตนา: POST ห้องไม่มีในระบบ ต้องได้ 400
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R999",
+    "bookedBy": "x",
+    "date": "2026-03-10",
+    "startHour": 9,
+    "hours": 1
+  }
+}
+
+assert {
+  res.status: eq 400
+}

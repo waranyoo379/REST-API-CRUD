@@ -1,0 +1,25 @@
+meta {
+  name: POST ห้องไม่ว่าง ต้องได้ 409
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R301",
+    "bookedBy": "x",
+    "date": "2026-03-02",
+    "startHour": 10,
+    "hours": 1
+  }
+}
+
+assert {
+  res.status: eq 409
+}

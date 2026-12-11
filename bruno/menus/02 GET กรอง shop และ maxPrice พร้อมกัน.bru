@@ -1,0 +1,15 @@
+meta {
+  name: GET กรอง shop และ maxPrice พร้อมกัน
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/menus?shop=ครัวป้าแดง&maxPrice=55
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

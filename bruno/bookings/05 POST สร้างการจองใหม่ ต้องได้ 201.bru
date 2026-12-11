@@ -1,0 +1,25 @@
+meta {
+  name: POST สร้างการจองใหม่ ต้องได้ 201
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R402",
+    "bookedBy": "มานี มีสุข",
+    "date": "2026-03-10",
+    "startHour": 9,
+    "hours": 2
+  }
+}
+
+assert {
+  res.status: eq 201
+}

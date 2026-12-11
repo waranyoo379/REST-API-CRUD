@@ -1,0 +1,22 @@
+meta {
+  name: POST ผิดเจตนา: POST ส่งข้อมูลไม่ครบและราคาเป็นข้อความ ต้องได้ 400
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{host}}/books
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "ไม่ครบ",
+    "price": "แพง"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

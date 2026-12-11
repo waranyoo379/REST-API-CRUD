@@ -1,0 +1,15 @@
+meta {
+  name: GET กรองตามหมวด programming
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/books?category=programming
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

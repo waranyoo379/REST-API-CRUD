@@ -1,0 +1,15 @@
+meta {
+  name: GET อ่านอุปกรณ์รหัส 1
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}/equipments/1
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
